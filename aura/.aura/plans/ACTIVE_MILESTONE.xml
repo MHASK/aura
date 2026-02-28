@@ -1,0 +1,10 @@
+<plan id="1">
+<name>Implement Status Subcommand and Config Display</name>
+<action>Define a new 'status' subcommand in the CLI's command registration module. Implement the handler function to load the application configuration and print the current values for 'strict_mode' and 'local_embeddings' to standard output.</action>
+<verify>Run `aura status`. The output should display the current configuration settings for strict mode and local embeddings. The daemon status will not be present yet.</verify>
+</plan>
+<plan id="2">
+<name>Add Daemon Process Check</name>
+<action>Modify the 'status' subcommand handler. Add a helper function to check for a running process named 'aura daemon' using a system utility (e.g., pgrep) or a cross-platform library. Call this function and print the daemon's running status (e.g., 'Running' or 'Not Running').</action>
+<verify>Start the daemon, run `aura status`, and verify the output shows 'Aura Daemon: Running'. Stop the daemon, run `aura status` again, and verify the output shows 'Aura Daemon: Not Running'.</verify>
+</plan>
