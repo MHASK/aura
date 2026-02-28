@@ -1,129 +1,96 @@
 <div align="center">
 
 # 🌌 Aura
-**The Semantic Time Machine for AI-Generated Code.**
+**The Semantic Time Machine & Orchestrator for AI-Generated Code.**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Website](https://img.shields.io/badge/Website-auravcs.com-10b981)](https://auravcs.com)
+[![Version](https://img.shields.io/badge/version-v0.2.0--alpha-orange.svg)]()
 
-**Git tracks text lines. Aura tracks mathematical logic.** <br>
-*Built in Rust for native integration with Cursor, Claude Code, and Aider.*
+> *"We are opening Aura for the world with love from Mo Ashique Kuthini and the team at Naridon, Inc. Sharing years of research and work for the betterment of the agentic coding future. Logic is the asset. Text is the noise. Welcome to the era of Semantic Sovereignty."* <br> — **Mo Ashique Kuthini, CEO**
 
 </div>
 
 ---
 
-## 🛑 The Problem: AI Writes Faster Than You Can Review
+## 🚀 The AI-Native Version Control Era
+For 50 years, Version Control Systems (VCS) like Git have tracked changes using line-by-line text diffs. This was perfect for humans typing sequentially. 
 
-When you type code, you think linearly. You write a function, test it, and commit it.
-When an AI (like Cursor or Claude) writes code, it operates non-linearly. It will refactor a database schema, update three API routes, and change the frontend state across 8 files in 14 seconds. 
+However, in the era of Autonomous AI Agents (Cursor, Claude Code, Aider), code is generated non-linearly. An AI might write 4,000 lines, alter a database schema, and update 14 files in 10 seconds. If the AI hallucinates, a human cannot simply `git revert`—the text diffs will result in catastrophic merge conflicts.
 
-By the time you realize the AI hallucinated on minute 12 of a 15-minute generation streak, it has already woven 4,000 lines of interdependent logic on top of the error. If you try to `git revert`, you get a massive merge conflict. If you close the IDE tab, the AI's contextual reasoning is lost forever.
-
-## ⚡ The Solution: A Physics Engine for Code
-
-Aura is a **Parasitic Gatekeeper** that runs silently on top of standard Git. 
-
-Instead of tracking files using text diffs, Aura compiles your codebase into an **Abstract Syntax Tree (AST)** locally. It assigns an immutable cryptographic UUID to every function and class. 
-
-When an AI agent modifies your code, Aura intercepts the save, extracts the AI's natural language intent, scrubs it for secrets, generates a neural embedding, and attaches the entire semantic history invisibly to your `git commit` using **Git Notes**.
+**Aura is the Semantic Time Machine.** It abandons text diffs. Instead, it compiles your codebase into an Abstract Syntax Tree (AST) locally and tracks the *mathematical logic* of functions and classes.
 
 ---
 
-## 🚀 The "Ah-Ha" Workflow (The Semantic Time Machine)
+## ✨ Key Features (v0.2.0-alpha: The "Amnesia" Release)
 
-### 1. Ask the Brain
-When production breaks and you don't know why the AI wrote a specific block of code two months ago, you don't read PR descriptions. You ask the mathematical graph:
+### 1. The Semantic Gatekeeper (`aura capture-context`)
+Aura acts as a "Parasitic Gatekeeper" on top of standard Git. It mathematically guarantees that an AI agent's commit message (`.gemini.intent`) matches the actual logic changes (AST) it made. 
+*   **Intent Poisoning Detection**: Blocks commits if the AI lies about what it modified.
+*   **Full-Stack Support**: Natively parses **Rust, Python, TypeScript, and JavaScript**.
 
-```bash
-$ aura ask "Why did we switch to exponential backoff here?"
+### 2. The Semantic Scalpel (`aura rewind`)
+Revert a single broken function or class to a previous state without touching the rest of the file or the project.
+*   **The Amnesia Protocol (`--amnesia`)**: Surgically reverts code AND programmatically injects a "System Override" into local AI chat logs (Aider, Gemini, Claude), forcing the agent to forget its mistake and stop hallucination loops.
 
-> 🤖 Intent Found: "Claude-3.5 refactored retry_logic to use exponential backoff to comply with AWS Cognito rate limits."
-> 📍 Node ID: fn_retry_logic (Hash: 8f42a1)
-```
+### 3. Master Class Orchestration (`aura plan` & `aura execute`)
+Aura integrates the "Get Shit Done" (GSD) methodology directly into the Rust core, powered by the local Merkle-Graph.
+*   **X-Ray Planning**: Aura queries your local AST dependency graph and feeds it to the LLM *before* writing a plan. It sees the mathematical "blast radius" of changes.
+*   **Dual-Output Logic**: Generates machine-readable XML waves for the executor, and a human-readable `PLAN.md` roadmap for you.
+*   **Interactive UX**: Beautiful, sequential terminal prompts to configure Execution Modes and Git Strategies.
 
-### 2. The Surgical Rewind
-Standard `git revert` breaks files. Aura swaps AST bytes. You can revert a single function to its state from 3 months ago without touching the 4,000 lines of valid code the AI wrote around it.
-
-```bash
-$ aura rewind retry_logic
-> ✓ Surgically replaced AST node. Zero merge conflicts.
-```
-
-### 3. Native GSD (GetShitDone) Orchestration
-To prevent "Context Rot" (where an AI gets confused during a massive task), Aura forces the LLM to behave like a disciplined engineer with an **interactive planning workflow**.
-
-```bash
-$ aura plan "Build a new Stripe billing module"
-> 📋 Configuring Milestone...
-> ? Run plans in parallel? (Parallel/Sequential) [Parallel]
-> ? Git tracking strategy? (Single/Atomic) [Atomic Commits]
-> ✓ Synthesized 3 atomic XML execution plans.
-
-$ aura execute
-> 🌊 Wave 1: Executing Plan 1 in isolated context...
-> 🛡️ Gatekeeper: Verified AST safety.
-> ✓ Auto-committed micro-state (Checkpoint: 6af8d339).
-```
+### 4. Zero-Friction Enterprise Security
+*   **Sovereign Allowlist (`aura request-access`)**: Explicitly authorize legitimate logic nodes (like Auth headers) to contain high-entropy strings without triggering the Semantic Sentinel.
+*   **Semantic Audit (`aura audit`)**: Scans Git history to catch any rogue commits that bypassed the Gatekeeper using `--no-verify`.
+*   **Local Dev Mode (`--dev`)**: Bypass heavy enterprise multi-sig keys for instantaneous local prototyping.
 
 ---
 
-## 🆕 What's New in v0.2.0-alpha (The "Amnesia" Release)
+## 🛠️ Installation & Configuration
 
-This release transforms Aura from a backend security prototype into a full-stack, AI-native infrastructure.
-
-- **🧠 Aura Amnesia Protocol**: The `aura rewind --amnesia` flag now surgically reverts code AND injects a System Override into AI chat logs, instantly breaking hallucination loops.
-- **🌐 Full-Stack Logic Engine**: Added native `tree-sitter` support for **TypeScript (.ts/.tsx)** and **JavaScript (.js/.jsx)**. Intent checking and surgical rewinds now work across the entire stack.
-- **📋 Human-Readable Roadmaps**: `aura plan` now generates a detailed `PLAN.md` for human review alongside the machine-readable XML waves.
-- **🔍 Semantic Status**: New `aura status` command provides instant visibility into Merkle-Graph metrics and security configurations.
-- **⚙️ Agent-Native Config**: Automate setup with `aura config set <key> <value>`, bypassing interactive TTY menus.
-- **⚡ Lightweight Dev Mode**: `aura secure-init --dev` allows solo developers to skip complex multi-sig protocols for local prototyping.
-
----
-
-## 🛠️ Installation & Configuration (AI-Native DX)
-
-Aura is distributed as a standalone, pre-compiled Rust binary. It does not require Node.js or Python.
+Aura is distributed as a standalone, pre-compiled Rust binary.
 
 ```bash
+# Universal Installer (Mac/Linux)
 curl -fsSL https://auravcs.com/install.sh | bash
 ```
 
+### Initialization
 Inside any existing Git repository, simply run:
 ```bash
 aura init
 ```
-
-### ⚙️ Autonomous Configuration
-Aura is built for both humans and AI agents. You can configure it interactively via `aura config` or non-interactively using:
-```bash
-# For solo developers: Bypass heavy enterprise protocols
-aura config set dev-mode true
-aura secure-init --dev
-
-# For security: Enable strict architectural enforcement
-aura config set strict-mode true
-```
 *Aura hooks into your Git workflow instantly. You just `git commit` exactly as you always have. Aura handles the math.*
 
----
-
-## 🏢 Enterprise: The Sovereign Vault
-
-Competitors (like Entire.io) require you to upload your raw, unredacted, proprietary chat transcripts to their cloud SaaS to generate vector embeddings.
-
-Aura is a **Sovereign Enclave**.
-1. **Local Privacy:** Shannon Entropy algorithms scrub API keys locally. Vector embeddings are generated and stored completely inside your local `.git` folder.
-2. **Zero-Trust Dashboards:** The `aura dashboard` command spins up a gorgeous React application locally, ensuring your proprietary AI training data never touches an external database.
-3. **Agentic RBAC:** Need to hire a contractor? `aura generate-stubs` uses local LLMs to replace your proprietary algorithms with compiler-safe mock data, allowing contractors to work safely on GitHub without seeing your IP.
+### Autonomous Agent Configuration
+Aura is built for both humans and AI agents. Agents can configure it non-interactively:
+```bash
+aura config set dev-mode true
+aura config set telemetry false
+aura config set api-key YOUR_GEMINI_KEY
+```
 
 ---
 
-## 📜 License & Telemetry
+## 📜 Licensing & The Open-Core Doctrine
 
-Aura Core is released under the permissive **Apache 2.0 License**. 
+Aura operates under an **Open-Core** model to earn developer trust while ensuring sustainable enterprise development.
 
-Aura explicitly **fails open**. If you ask it to parse a 100,000-line minified file and it exceeds its 50ms performance budget, Aura aborts the semantic tracking and allows the human Git commit to proceed. It will never block a panicked developer trying to ship a hotfix. 
+### 1. The Core Engine (Apache 2.0)
+This repository (The Aura CLI, AST Parsers, Semantic Scalpel, and GSD Orchestrator) is released under the highly permissive **Apache License, Version 2.0**.
+*   **Why?** Developers will not install a closed-source binary that reads their entire codebase. We open-sourced the Core Engine so security teams can audit the Rust code, the community can build new language parsers, and you are guaranteed freedom from vendor lock-in.
 
-**Code is just the medium. Logic is the asset.** <br>
-Welcome to the Agentic Era.
+### 2. Enterprise Features (Business Source License)
+Features designed for massive team synchronization and corporate compliance (such as **The Sovereign Vault, Aura Cloud Sync, Cross-Repo Tracing, and Remote Node-Level RBAC**) are proprietary. 
+*   These components are kept under a **Business Source License (BSL)** and are not included in this public repository. 
+*   To manage a fleet of 50+ AI agents across an enterprise organization, contact sales at [auravcs.com/enterprise](https://auravcs.com/enterprise).
+
+---
+
+## 🧠 Telemetry & Privacy
+By default, Aura collects completely anonymous, high-level CLI usage data (e.g., "Command Run: aura execute") to help us understand growth. 
+**We never track your code, your IP, your AST hashes, or your PII.**
+*   *To opt-out instantly:* `aura config set telemetry false`
+
+---
+**Naridon, Inc. Delaware, USA**
+*Building the Foundational Infrastructure for the Autonomous Agent Era.*
